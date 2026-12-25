@@ -1,0 +1,17 @@
+# Netlify par dashboard (2026-12-21). Pages: public/. Server: netlify/functions/api.mjs (/api/*, /gh/*, /healthz).
+# Roz ke cron (/api/cron, /api/social-tick/*) GitHub Actions chalata hai: .github/workflows/dashboard-cron.yml (Secret CRON_URL).
+[build]
+  publish = "public"
+  command = "echo no build"
+
+# Netlify har "secret" key ki value code mein dhoondta hai aur mil jaye to deploy rok deta hai. GH_REPO (repo ka naam) aur
+# APP_URL (dashboard ka link) khufia nahi hain aur code / docs mein likhe hain: 2026-12-21 ko in par "secret" ka tick
+# lagne se deploy fail hua. Yeh dono us talash se bahar; baqi sab keys ki talash chalti rehti hai.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "GH_REPO,APP_URL"
+
+[functions]
+  node_bundler = "esbuild"
+  # sharp mein machine ka code hai: bundle mein nahi, node_modules se
+  external_node_modules = ["sharp"]
+  included_files = ["worker/**/*.js", "worker/**/*.json", "api/**/*.js"]

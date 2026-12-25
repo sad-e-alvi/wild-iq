@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio</title><!-- naam ek hi jagah: settings.channel.name (app.js paintName) -->
+  <link rel="icon" href="/logo.jpg">
+  <link rel="alternate icon" href="/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Montserrat:wght@700;800;900&family=Manrope:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Har click ka jawab: server se baat ho rahi ho to upar line chalti hai -->
+  <div id="netbar" aria-hidden="true"><i></i></div>
+
+  <!-- Pehla load -->
+  <div id="boot" class="boot">
+    <div class="row"><span class="spinner"></span><span class="muted">Loading studio…</span></div>
+  </div>
+
+  <!-- Sign in -->
+  <div id="login" class="login" hidden>
+    <section class="login-main">
+      <div class="login-brand"><img src="/logo.jpg" alt="" id="loginLogo"><span class="wordmark"><span data-name>Studio</span><small>Studio</small></span></div>
+      <div class="login-box">
+        <h1>Sign in to Studio</h1>
+        <p>Enter your name and the team password to open the dashboard.</p>
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="uname">Your name</label>
+            <input id="uname" type="text" autocomplete="username" maxlength="32" placeholder="e.g. Usman" required>
+          </div>
+          <div class="field">
+            <label for="pw">Password</label>
+            <div class="pw-wrap">
+              <input id="pw" type="password" autocomplete="current-password" required>
+              <button type="button" class="icon-btn" data-act="toggle-pw" aria-label="Show password" id="pwToggle"></button>
+            </div>
+          </div>
+          <div id="loginErr" class="alert bad" role="alert" hidden></div>
+          <button class="btn primary lg block" type="submit" id="loginBtn"><span>Sign in</span></button>
+        </form>
+        <p class="login-foot">Access is limited to the <span data-name>channel</span> team. Every action is recorded under your name in the activity log. Forgot the password? Ask the channel owner.</p>
+      </div>
+      <div class="login-copy"><span data-name></span> · <span data-tagline></span></div>
+    </section>
+    <!-- Login ka mehrab (sirf sajawat, aria-hidden): nokdaar kaman wala darwaza, andar robot ke 6 qadam -->
+    <aside class="login-aside" aria-hidden="true">
+      <div class="aside-arch">
+        <span class="arch-finial"></span>
+        <div class="aside-inner">
+          <div class="eyebrow">How the studio works</div>
+          <h2>Amazing animal facts that make you smarter.</h2>
+          <p class="ur">Easy life hacks, from topic to upload.</p>
+          <ol class="flow">
+            <li><span class="n">1</span><b>Finds a topic</b><small>Trends + ideas</small></li>
+            <li><span class="n">2</span><b>Writes the script</b><small>Simple English, safety checked</small></li>
+            <li><span class="n">3</span><b>Records the voice</b><small>Narrator voice</small></li>
+            <li><span class="n">4</span><b>Clips and editing</b><small>Real clips for every step</small></li>
+            <li><span class="n">5</span><b>Titles and thumbnails</b><small>Description too</small></li>
+            <li class="you"><span class="n">6</span><b>Ready to upload</b><small>Video + Shorts</small></li>
+          </ol>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Studio -->
+  <div id="app" class="app" hidden>
+    <aside class="side" id="side">
+      <div class="brand">
+        <img src="/logo.jpg" alt="" id="brandLogo">
+        <div class="grow">
+          <div class="brand-name trunc" id="brandName" data-name></div>
+          <div class="brand-sub">Studio</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav" aria-label="Pages"></nav>
+      <div class="side-foot" id="sideFoot"></div>
+    </aside>
+    <div class="scrim" data-act="close-side"></div>
+
+    <main class="main">
+      <div class="header">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" data-act="open-side" aria-label="Menu" id="btnMenu"></button>
+          <div class="crumb" id="crumb"></div>
+          <div class="right" id="topRight"></div>
+        </header>
+        <!-- Robot abhi kya kar raha hai -->
+        <div id="actbar" role="status" aria-live="polite"></div>
+      </div>
+      <div class="content" id="content"></div>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Pages (phone)"></nav>
+  </div>
+
+  <!-- Video detail: navy sar (naam + tabs), neeche tafseel -->
+  <dialog id="dlgVideo" class="drawer" aria-labelledby="videoTitle">
+    <div class="drawer-top">
+      <div class="drawer-head">
+        <div class="grow">
+          <div class="eyebrow" id="videoEyebrow">Video</div>
+          <h3 id="videoTitle"></h3>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close" data-icon="x"></button></form>
+      </div>
+      <nav class="tabs" id="videoTabs"></nav>
+    </div>
+    <div class="drawer-body" id="videoBody"></div>
+  </dialog>
+
+  <!-- Upload guide: YouTube ke rang ka popup (Today / drawer ke banner ka "Open upload guide"). Drawer ke BAAD rakha
+       hai: toast sab se aakhri khule dialog mein jata hai (DOM ki tarteeb), aur yeh drawer ke upar khulta hai. -->
+  <dialog id="dlgGuide" class="modal guide-modal" aria-labelledby="guideTitle">
+    <div class="yt-head">
+      <div class="yt-head-main" id="guideHead"></div>
+      <form method="dialog"><button class="icon-btn" aria-label="Close" data-icon="x"></button></form>
+    </div>
+    <div class="guide-body yt-guide" id="guideBody"></div>
+    <div class="sr-only" id="guideSay" role="status" aria-live="polite"></div>
+  </dialog>
+
+  <!-- New video -->
+  <dialog id="dlgNew" class="modal" aria-labelledby="newTitle">
+    <div class="m-body">
+      <h3 id="newTitle">New video</h3>
+      <p class="m-lead">Apna topic likhein, ya khaali chhor dein — robot trends dekh kar khud chunega.</p>
+      <div class="field">
+        <label for="newTopic">Topic (optional)</label>
+        <input id="newTopic" type="text" maxlength="200" placeholder="e.g. 5 kitchen hacks that save time">
+        <!-- kharche ka number app.js bharta hai (voiceCost), yahan likha nahi -->
+        <div class="hint" id="newHint"></div>
+      </div>
+    </div>
+    <div class="m-foot">
+      <form method="dialog"><button class="btn ghost">Cancel</button></form>
+      <button class="btn" data-act="queue-topic" data-src="newTopic">Add to queue</button>
+      <button class="btn primary" data-act="make-topic" data-src="newTopic">Create now</button>
+    </div>
+  </dialog>
+
+  <!-- "Paste your script" (2026-12-20): Ideas page ka button yeh popup kholta hai; likha hua yahin rehta hai (page dobara bane tab bhi) -->
+  <dialog id="dlgOwn" class="modal own-modal" aria-labelledby="ownHead">
+    <div class="m-body">
+      <h3 id="ownHead">Paste your script</h3>
+      <p class="m-lead">Robot aap ke alfaz nahi badalta — sirf lines banata hai aur har hack ki safety jaanch karta hai, phir awaaz aur video.</p>
+      <div class="field">
+        <label for="ownTitle">Video title</label>
+        <input id="ownTitle" type="text" maxlength="200" placeholder="e.g. 5 Kitchen Hacks That Save Time">
+      </div>
+      <div class="field">
+        <label for="ownText">Script (English)</label>
+        <textarea id="ownText" rows="12" maxlength="30000" placeholder="Poori English narration yahan paste karein. Har hack: &quot;Number one: …&quot;, phir steps."></textarea>
+        <div class="hint" id="ownHint"></div>
+      </div>
+    </div>
+    <div class="m-foot">
+      <form method="dialog"><button class="btn ghost">Cancel</button></form>
+      <button class="btn primary" data-act="make-own">Create from my script</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlgAsk" class="modal"><div id="askBody"></div></dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/video.js"></script>
+  <script src="/settings.js"></script>
+  <script src="/youtube.js"></script>
+  <script src="/social.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
