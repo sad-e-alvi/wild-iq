@@ -1,0 +1,11 @@
+# Render.com (free) par dashboard — Vercel ki jagah (server.js). Robot GitHub Actions par hi chalta hai.
+# Keys yahan kabhi nahi: Render → service → Environment mein malik khud lagata hai (docs/SETUP.md).
+services:
+  - type: web
+    name: hacky-tips
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
